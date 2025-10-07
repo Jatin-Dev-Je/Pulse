@@ -1,0 +1,9 @@
+:root {
+  --pulse-font-sans: "Inter", sans-serif;
+}
+
+body {
+  font-family: var(--pulse-font-sans);
+  background-color: hsl(240 10% 97%);
+  color: hsl(240 10% 10%);
+}

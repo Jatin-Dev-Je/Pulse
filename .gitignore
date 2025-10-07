@@ -1,0 +1,40 @@
+# Root ignores
+
+# Node dependencies
+backend/node_modules/
+frontend/node_modules/
+
+# Next.js build artifacts
+frontend/.next/
+frontend/out/
+
+# General build outputs
+backend/dist/
+frontend/build/
+backend/build/
+
+# Package manager caches
+backend/.pnpm-debug.log*
+frontend/.pnpm-debug.log*
+backend/npm-debug.log*
+frontend/npm-debug.log*
+backend/yarn-debug.log*
+frontend/yarn-debug.log*
+backend/yarn-error.log*
+frontend/yarn-error.log*
+backend/.pnp
+backend/.pnp.*
+frontend/.pnp
+frontend/.pnp.*
+
+# Environment files
+backend/.env*
+frontend/.env*
+
+# Misc
+.DS_Store
+*.pem
+*.tsbuildinfo
+
+# Vercel
+frontend/.vercel/

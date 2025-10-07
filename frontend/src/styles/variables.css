@@ -1,0 +1,6 @@
+:root {
+  --pulse-primary: hsl(262 83% 58%);
+  --pulse-secondary: hsl(202 93% 53%);
+  --pulse-accent: hsl(45 97% 63%);
+  --pulse-muted: hsl(240 10% 90%);
+}
