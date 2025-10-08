@@ -3,6 +3,13 @@ export interface PDFDocument {
   name: string;
   url: string;
   pageCount?: number;
+  currentPage?: number;
+  coverImage?: string;
+  coverColor?: string;
+  subject?: string;
+  author?: string;
+  dateAdded?: string;
+  lastAccessed?: string;
 }
 
 export interface Highlight {
