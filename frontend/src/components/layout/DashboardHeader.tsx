@@ -19,6 +19,7 @@ export function DashboardHeader() {
         <a href="#" className="text-gray-300 hover:text-white">Practice</a>
         <a href="#" className="text-gray-300 hover:text-white">Assess</a>
         <a href="#" className="text-indigo-400 font-medium">Library</a>
+        <a href="/videos" className="text-gray-300 hover:text-white">Videos</a>
       </nav>
 
       {/* Right side - Icons */}
