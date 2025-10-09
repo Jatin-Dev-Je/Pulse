@@ -10,7 +10,9 @@ const PORT = process.env.PORT || 5000;
 const MONGODB_URI = process.env.MONGODB_URI;
 
 // Connect to MongoDB
-mongoose.connect(MONGODB_URI)
+mongoose.connect(MONGODB_URI, {
+    // No need for deprecated options in new versions of mongoose
+  })
   .then(() => {
     console.log('Connected to MongoDB');
     
@@ -21,6 +23,7 @@ mongoose.connect(MONGODB_URI)
   })
   .catch(err => {
     console.error('MongoDB connection error:', err.message);
+    console.error('Please check your MongoDB connection string in .env file');
     process.exit(1);
   });
 

@@ -49,4 +49,10 @@ const catchAsync = (fn) => {
   };
 };
 
+// Export functions
+module.exports = {
+  errorHandler,
+  catchAsync
+};
+
 module.exports = { errorHandler, catchAsync };

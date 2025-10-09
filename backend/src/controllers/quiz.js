@@ -1,6 +1,6 @@
 const Quiz = require('../models/Quiz');
 const Document = require('../models/Document');
-const aiService = require('./ai');
+const aiService = require('../services/ai');
 const { catchAsync } = require('../utils/errors');
 
 // @desc    Generate a new quiz
