@@ -1,15 +1,24 @@
+import { WelcomeBanner } from "@/components/dashboard/WelcomeBanner";
+import { DashboardStats } from "@/components/dashboard/DashboardStats";
+import { QuickActions } from "@/components/dashboard/QuickActions";
+import { RecentActivity } from "@/components/dashboard/RecentActivity";
+
 export default function DashboardPage() {
   return (
-    <section className="space-y-4">
-      <header>
-        <h1 className="text-3xl font-bold tracking-tight">Dashboard</h1>
-        <p className="text-muted-foreground">High-level overview of your learning activity.</p>
-      </header>
-      <div className="grid gap-4 lg:grid-cols-3">
-        <div className="rounded-lg border border-dashed border-border p-6">Stats widget placeholder</div>
-        <div className="rounded-lg border border-dashed border-border p-6">Activity widget placeholder</div>
-        <div className="rounded-lg border border-dashed border-border p-6">Milestones widget placeholder</div>
+    <div className="h-full flex flex-col space-y-4">
+      {/* Welcome Banner */}
+      <WelcomeBanner />
+      
+      {/* Stats Cards */}
+      <DashboardStats />
+      
+      {/* Quick Actions */}
+      <QuickActions />
+      
+      {/* Recent Activity */}
+      <div className="flex-1 min-h-0">
+        <RecentActivity />
       </div>
-    </section>
+    </div>
   );
 }

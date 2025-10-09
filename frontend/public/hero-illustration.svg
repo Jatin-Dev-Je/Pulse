@@ -1,0 +1,36 @@
+<svg width="900" height="640" viewBox="0 0 900 640" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="900" height="640" rx="48" fill="url(#backgroundGradient)"/>
+  <g filter="url(#cardShadow)">
+    <rect x="120" y="80" width="660" height="480" rx="32" fill="white"/>
+  </g>
+  <g filter="url(#softGlow)" opacity="0.35">
+    <ellipse cx="450" cy="420" rx="260" ry="120" fill="#6C8DFF"/>
+  </g>
+  <path d="M446 218C446 190 428 166 402 160C392 158 382 158 372 160C345 166 328 190 328 218C328 247 350 270 378 274V304H400V274C427 270 446 246 446 218Z" fill="#F3D6C1"/>
+  <path d="M352 212C352 203 358 194 368 190C386 182 406 182 424 190C434 194 440 202 440 212C440 226 432 236 420 240C404 246 390 266 390 286H366C366 262 358 246 346 240C336 236 330 226 330 214L332 198C334 184 344 172 358 164C372 156 390 154 408 158C424 162 438 174 446 190C450 198 454 208 452 218C450 230 442 242 430 248C418 254 400 264 400 284H378C378 268 370 254 358 248C346 242 338 230 336 218C334 206 344 198 352 212Z" fill="#3B3F7F"/>
+  <path d="M454 330L506 356L474 474C470 488 458 498 443 500L372 508C354 510 338 500 330 484L284 390L338 362L370 442L376 462L436 456L454 330Z" fill="#4F64C9"/>
+  <path d="M340 366L288 390C274 396 258 390 250 376L226 332C220 320 224 304 236 296L300 256L340 366Z" fill="#576CDE"/>
+  <path d="M456 328L512 362C526 370 546 364 554 350L584 298C592 284 588 266 574 258L508 218L456 328Z" fill="#6179FF"/>
+  <rect x="326" y="300" width="180" height="108" rx="18" fill="#F9F5FF" stroke="#D8D1FF" stroke-width="4"/>
+  <path d="M338 316C338 312 342 310 346 312L452 362C456 364 456 370 452 372L346 422C342 424 338 422 338 418V316Z" fill="#E9E3FF"/>
+  <path d="M496 316C496 312 492 310 488 312L382 362C378 364 378 370 382 372L488 422C492 424 496 422 496 418V316Z" fill="#DCD7FF"/>
+  <path d="M378 246C382 238 394 230 414 230C436 230 450 240 456 250" stroke="#F3D6C1" stroke-width="10" stroke-linecap="round"/>
+  <defs>
+    <linearGradient id="backgroundGradient" x1="0" y1="0" x2="900" y2="640" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#F1F4FF"/>
+      <stop offset="1" stop-color="#E4EBFF"/>
+    </linearGradient>
+    <filter id="cardShadow" x="96" y="56" width="708" height="528" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feFlood flood-opacity="0" result="BackgroundImageFix"/>
+      <feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+      <feOffset dy="12"/>
+      <feGaussianBlur stdDeviation="12"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.286275 0 0 0 0 0.376471 0 0 0 0 0.937255 0 0 0 0.15 0"/>
+      <feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow"/>
+      <feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow" result="shape"/>
+    </filter>
+    <filter id="softGlow" x="150" y="260" width="600" height="320" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="40" result="blur"/>
+    </filter>
+  </defs>
+</svg>

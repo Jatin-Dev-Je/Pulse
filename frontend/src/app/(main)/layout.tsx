@@ -1,14 +1,21 @@
+"use client";
+
 import type { ReactNode } from "react";
+import { DashboardHeader } from "@/components/layout/DashboardHeader";
+import { usePathname } from "next/navigation";
 
 export default function MainLayout({ children }: { children: ReactNode }) {
+  // Check if we're on the chat page
+  const pathname = usePathname();
+  const isChatPage = pathname === "/chat";
+  
   return (
-    <div className="flex min-h-screen flex-col bg-background">
-      <div className="flex flex-1">
-        <aside className="hidden w-64 border-r border-border bg-muted/40 p-6 lg:block">
-          Sidebar placeholder
-        </aside>
-        <main className="flex-1 p-6">{children}</main>
-      </div>
+    <div className="h-screen bg-[#0F111A] flex flex-col overflow-hidden">
+      {/* Only show header if we're not on the chat page */}
+      {!isChatPage && <DashboardHeader />}
+      <main className={`flex-1 bg-[#0F111A] ${isChatPage ? 'overflow-hidden' : 'overflow-auto'}`}>
+        {children}
+      </main>
     </div>
   );
 }

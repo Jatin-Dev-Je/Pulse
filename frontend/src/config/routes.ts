@@ -9,7 +9,7 @@ export const protectedRoutes = {
   library: "/library",
   reader: "/reader",
   quiz: "/quiz",
-  chat: "/chat",
+  chat: "/chat", // Updated to use the root chat route which has no header
   progress: "/progress",
 } as const;
 
