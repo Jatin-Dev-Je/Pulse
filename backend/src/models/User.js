@@ -23,8 +23,11 @@ const userSchema = new mongoose.Schema(
     },
     password: {
       type: String,
-      required: [true, 'Password is required'],
-      minlength: [6, 'Password must be at least 6 characters long'],
+      required: function() {
+        // Password is required only for local authentication
+        return !this.googleId;
+      },
+      minlength: [8, 'Password must be at least 8 characters long'],
       select: false, // Don't return password by default
     },
     role: {
@@ -34,6 +37,16 @@ const userSchema = new mongoose.Schema(
     },
     lastLogin: {
       type: Date,
+      default: null,
+    },
+    // Google OAuth fields
+    googleId: {
+      type: String,
+      unique: true,
+      sparse: true, // Allow null/undefined values (for non-Google users)
+    },
+    avatarUrl: {
+      type: String,
       default: null,
     },
   },

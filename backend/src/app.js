@@ -3,6 +3,7 @@ const cors = require('cors');
 const dotenv = require('dotenv');
 const mongoose = require('mongoose');
 const path = require('path');
+const passport = require('./config/passport');
 
 // Initialize services
 const redisService = require('./services/redis');
@@ -19,6 +20,9 @@ const chatRoutes = require('./routes/chat');
 // Import middleware
 const errorHandler = require('./middleware/errorHandler');
 
+// Import Swagger
+const swagger = require('./config/swagger');
+
 // Initialize express app
 const app = express();
 
@@ -27,8 +31,14 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Initialize Passport
+app.use(passport.initialize());
+
 // Static files
 app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+
+// Swagger API Documentation
+app.use('/api-docs', swagger.serve, swagger.setup);
 
 // API routes
 app.use('/api/auth', authRoutes);

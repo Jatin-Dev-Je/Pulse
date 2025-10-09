@@ -2,11 +2,13 @@
 
 import * as React from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FormField } from "@/components/ui/form-field";
 import { PulseLogo } from "@/components/common/PulseLogo";
 import { useAuth } from "@/hooks/useAuth";
+import GoogleLogin from "@/components/auth/GoogleLogin";
 
 interface LoginFormData {
   email: string;
@@ -20,12 +22,18 @@ interface FormErrors {
 }
 
 export function LoginForm() {
+  const searchParams = useSearchParams();
+  const justRegistered = searchParams.get('registered') === 'success';
+  
   const [formData, setFormData] = React.useState<LoginFormData>({
     email: "",
     password: "",
   });
   
   const [errors, setErrors] = React.useState<FormErrors>({});
+  const [success, setSuccess] = React.useState<string | null>(
+    justRegistered ? "Account created successfully! Please log in." : null
+  );
   const [isLoading, setIsLoading] = React.useState(false);
 
   const validateForm = (): boolean => {
@@ -69,17 +77,19 @@ export function LoginForm() {
     setErrors({});
 
     try {
-      // Call login API
-      await login({
-        email: formData.email,
-        password: formData.password
-      });
+      // Get the redirect destination from URL params
+      const redirectTo = searchParams.get('from') || '/dashboard';
       
-      // Redirect to dashboard on success
-      window.location.href = '/dashboard';
+      // Call login API with redirect
+      await login(
+        {
+          email: formData.email,
+          password: formData.password
+        },
+        redirectTo
+      );
       
     } catch (error: unknown) {
-      const apiError = error as { message?: string; errors?: Array<{ field: string; message: string }> };
       // Handle API errors
       const apiError = error as { message?: string; errors?: Array<{ field: string; message: string }> };
       if (apiError.errors) {
@@ -112,6 +122,12 @@ export function LoginForm() {
 
       {/* Form */}
       <form onSubmit={handleSubmit} className="space-y-5 animate-fade-in-up delay-300">
+        {success && (
+          <div className="p-3 rounded-lg bg-green-500/10 border border-green-500/20 text-green-400 text-sm animate-fade-in">
+            {success}
+          </div>
+        )}
+        
         {errors.general && (
           <div className="p-3 rounded-lg bg-red-500/10 border border-red-500/20 text-red-400 text-sm animate-fade-in">
             {errors.general}
@@ -169,6 +185,17 @@ export function LoginForm() {
             )}
           </Button>
         </div>
+        
+        <div className="relative my-5">
+          <div className="absolute inset-0 flex items-center">
+            <div className="w-full border-t border-gray-300"></div>
+          </div>
+          <div className="relative flex justify-center text-sm">
+            <span className="px-2 bg-white text-gray-500">Or</span>
+          </div>
+        </div>
+        
+        <GoogleLogin className="mb-4" />
       </form>
 
       {/* Sign up link */}

@@ -6,6 +6,7 @@ export interface AuthUser {
   createdAt?: string;
   lastLogin?: string;
   avatarUrl?: string;
+  googleId?: string;
 }
 
 export interface AuthTokens {
@@ -22,6 +23,11 @@ export interface SignupPayload {
   email: string;
   password: string;
   confirmPassword: string;
+}
+
+export interface OAuthResponse {
+  token: string;
+  user: AuthUser;
 }
 
 // API Error Types

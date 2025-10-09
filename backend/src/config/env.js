@@ -48,4 +48,13 @@ module.exports = {
       connectTimeout: parseInt(process.env.REDIS_CONNECT_TIMEOUT) || 5000,
     }
   },
+  
+  // Google OAuth configuration
+  google: {
+    clientID: process.env.GOOGLE_CLIENT_ID,
+    clientSecret: process.env.GOOGLE_CLIENT_SECRET,
+    callbackURL: process.env.GOOGLE_CALLBACK_URL || '/api/auth/google/callback',
+    // The frontend URL where users will be redirected after successful authentication
+    frontendCallbackURL: process.env.FRONTEND_URL + '/auth/oauth-callback' || 'http://localhost:3000/auth/oauth-callback',
+  },
 };

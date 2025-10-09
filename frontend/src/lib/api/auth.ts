@@ -1,5 +1,5 @@
 import api from '@/lib/axios';
-import { AuthTokens, AuthUser, LoginPayload, SignupPayload } from '@/types/auth';
+import { AuthTokens, AuthUser, LoginPayload, SignupPayload, OAuthResponse } from '@/types/auth';
 
 // Response types
 interface AuthResponse {
@@ -21,6 +21,27 @@ interface ErrorResponse {
 // Auth service for handling authentication API calls
 export const authService = {
   /**
+   * Get the Google OAuth URL
+   */
+  getGoogleAuthUrl(): string {
+    // This should match your backend's Google auth endpoint
+    return `${process.env.NEXT_PUBLIC_API_URL || '/api'}/auth/google`;
+  },
+
+  /**
+   * Process the OAuth callback response
+   * @param token - The token received from the OAuth provider
+   */
+  async processOAuthCallback(token: string): Promise<AuthResponse> {
+    // For Google OAuth we just use the token directly
+    // For safety, we could validate the token on the backend
+    return {
+      success: true,
+      token,
+      user: await this.getProfile(), // Get user details
+    };
+  },
+  /**
    * Register a new user
    * @param payload - User registration data
    */
@@ -28,9 +49,10 @@ export const authService = {
     try {
       const response = await api.post<AuthResponse>('/auth/register', payload);
       return response.data;
-    } catch (error: any) {
-      if (error.response?.data) {
-        throw error.response.data as ErrorResponse;
+    } catch (error: unknown) {
+      const axiosError = error as { response?: { data?: ErrorResponse } };
+      if (axiosError.response?.data) {
+        throw axiosError.response.data;
       }
       throw { success: false, message: 'An unexpected error occurred' };
     }
@@ -44,9 +66,10 @@ export const authService = {
     try {
       const response = await api.post<AuthResponse>('/auth/login', payload);
       return response.data;
-    } catch (error: any) {
-      if (error.response?.data) {
-        throw error.response.data as ErrorResponse;
+    } catch (error: unknown) {
+      const axiosError = error as { response?: { data?: ErrorResponse } };
+      if (axiosError.response?.data) {
+        throw axiosError.response.data;
       }
       throw { success: false, message: 'An unexpected error occurred' };
     }
@@ -59,9 +82,10 @@ export const authService = {
     try {
       const response = await api.get<{ success: boolean; user: AuthUser }>('/auth/profile');
       return response.data.user;
-    } catch (error: any) {
-      if (error.response?.data) {
-        throw error.response.data as ErrorResponse;
+    } catch (error: unknown) {
+      const axiosError = error as { response?: { data?: ErrorResponse } };
+      if (axiosError.response?.data) {
+        throw axiosError.response.data;
       }
       throw { success: false, message: 'An unexpected error occurred' };
     }
