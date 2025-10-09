@@ -62,9 +62,9 @@ export function DashboardHeader() {
             </button>
             
             {/* User Profile Icon - teal for regular pages */}
-            <button className="h-8 w-8 rounded-full bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center text-white font-medium text-sm border-2 border-teal-400">
+            <a href="/settings" className="h-8 w-8 rounded-full bg-gradient-to-br from-teal-500 to-teal-600 flex items-center justify-center text-white font-medium text-sm border-2 border-teal-400">
               J
-            </button>
+            </a>
           </>
         )}
       </div>

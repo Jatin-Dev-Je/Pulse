@@ -12,6 +12,7 @@ export const protectedRoutes = {
   chat: "/chat", // Updated to use the root chat route which has no header
   progress: "/progress",
   videos: "/videos", // Added for video recommendations page
+  settings: "/settings", // Added for settings page
 } as const;
 
 export const routeGroups = {
