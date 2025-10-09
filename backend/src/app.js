@@ -1,0 +1,44 @@
+const express = require('express');
+const cors = require('cors');
+const dotenv = require('dotenv');
+const mongoose = require('mongoose');
+const path = require('path');
+
+// Load environment variables
+dotenv.config();
+
+// Import routes
+const authRoutes = require('./routes/auth');
+const pdfRoutes = require('./routes/pdf');
+const quizRoutes = require('./routes/quiz');
+const chatRoutes = require('./routes/chat');
+
+// Import middleware
+const errorHandler = require('./middleware/errorHandler');
+
+// Initialize express app
+const app = express();
+
+// Middleware
+app.use(cors());
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+// Static files
+app.use('/uploads', express.static(path.join(__dirname, '../uploads')));
+
+// API routes
+app.use('/api/auth', authRoutes);
+app.use('/api/pdf', pdfRoutes);
+app.use('/api/quiz', quizRoutes);
+app.use('/api/chat', chatRoutes);
+
+// Health check route
+app.get('/health', (req, res) => {
+  res.status(200).json({ status: 'ok', message: 'Server is running' });
+});
+
+// Error handling middleware
+app.use(errorHandler);
+
+module.exports = app;
