@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FormField } from "@/components/ui/form-field";
 import { PulseLogo } from "@/components/common/PulseLogo";
+import { useAuth } from "@/hooks/useAuth";
 
 interface LoginFormData {
   email: string;
@@ -57,6 +58,8 @@ export function LoginForm() {
     }
   };
 
+  const { login } = useAuth();
+  
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -66,14 +69,30 @@ export function LoginForm() {
     setErrors({});
 
     try {
-      // TODO: Replace with actual API call
-      await new Promise(resolve => setTimeout(resolve, 2000)); // Simulate API call
+      // Call login API
+      await login({
+        email: formData.email,
+        password: formData.password
+      });
       
-      // Handle successful login
-      console.log("Login successful:", formData);
+      // Redirect to dashboard on success
+      window.location.href = '/dashboard';
       
-    } catch {
-      setErrors({ general: "Invalid email or password. Please try again." });
+    } catch (error: unknown) {
+      const apiError = error as { message?: string; errors?: Array<{ field: string; message: string }> };
+      // Handle API errors
+      const apiError = error as { message?: string; errors?: Array<{ field: string; message: string }> };
+      if (apiError.errors) {
+        // Field-specific errors
+        const newErrors: FormErrors = {};
+        apiError.errors.forEach((err) => {
+          newErrors[err.field as keyof FormErrors] = err.message;
+        });
+        setErrors(newErrors);
+      } else {
+        // General error
+        setErrors({ general: apiError.message || "Invalid email or password. Please try again." });
+      }
     } finally {
       setIsLoading(false);
     }

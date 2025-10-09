@@ -1,38 +1,53 @@
-export type HttpMethod = "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+import axios from 'axios';
+import { parseTokensFromStorage } from './auth';
 
-export type ApiRequestConfig = {
-  url: string;
-  method?: HttpMethod;
-  data?: unknown;
-  params?: Record<string, unknown>;
-  headers?: Record<string, string>;
-};
+// Create axios instance with default config
+const api = axios.create({
+  baseURL: process.env.NEXT_PUBLIC_API_URL || 'http://localhost:5000/api',
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
 
-export async function request<T = unknown>({ url, method = "GET", data, params, headers }: ApiRequestConfig): Promise<T> {
-  const query = params
-    ? `?${new URLSearchParams(
-        Object.entries(params).reduce<Record<string, string>>((acc, [key, value]) => {
-          if (value === undefined || value === null) {
-            return acc;
-          }
-
-          acc[key] = String(value);
-          return acc;
-        }, {})
-      ).toString()}`
-    : "";
-  const response = await fetch(`${url}${query}`, {
-    method,
-    headers: {
-      "Content-Type": "application/json",
-      ...(headers ?? {}),
-    },
-    body: method === "GET" ? undefined : JSON.stringify(data ?? {}),
-  });
-
-  if (!response.ok) {
-    throw new Error(`Request to ${url} failed with status ${response.status}`);
+// Add request interceptor for authentication
+api.interceptors.request.use(
+  (config) => {
+    // Get token from storage
+    const tokens = parseTokensFromStorage();
+    
+    // If token exists, add it to the headers
+    if (tokens?.token) {
+      config.headers.Authorization = `Bearer ${tokens.token}`;
+    }
+    
+    return config;
+  },
+  (error) => {
+    return Promise.reject(error);
   }
+);
 
-  return (await response.json()) as T;
-}
+// Add response interceptor for error handling
+api.interceptors.response.use(
+  (response) => {
+    return response;
+  },
+  async (error) => {
+    // Handle specific error codes
+    if (error.response) {
+      // Token expired (401)
+      if (error.response.status === 401 && !error.config._retry) {
+        error.config._retry = true;
+        
+        // TODO: Add refresh token logic here when backend supports it
+        
+        // For now just return the error
+        return Promise.reject(error);
+      }
+    }
+    
+    return Promise.reject(error);
+  }
+);
+
+export default api;

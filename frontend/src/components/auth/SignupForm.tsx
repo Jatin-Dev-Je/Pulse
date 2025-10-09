@@ -5,6 +5,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FormField } from "@/components/ui/form-field";
+import { useAuth } from "@/hooks/useAuth";
 
 interface SignupFormData {
   name: string;
@@ -78,6 +79,8 @@ export function SignupForm() {
     }
   };
 
+  const { register } = useAuth();
+  
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     
@@ -87,14 +90,31 @@ export function SignupForm() {
     setErrors({});
 
     try {
-      // TODO: Replace with actual API call
-      await new Promise(resolve => setTimeout(resolve, 2000)); // Simulate API call
+      // Call register API
+      await register({
+        name: formData.name,
+        email: formData.email,
+        password: formData.password,
+        confirmPassword: formData.confirmPassword
+      });
       
-      // Handle successful signup
-      console.log("Signup successful:", formData);
+      // Redirect to dashboard on success
+      window.location.href = '/dashboard';
       
-    } catch {
-      setErrors({ general: "Something went wrong. Please try again." });
+    } catch (error: unknown) {
+      // Handle API errors
+      const apiError = error as { message?: string; errors?: Array<{ field: string; message: string }> };
+      if (apiError.errors) {
+        // Field-specific errors
+        const newErrors: FormErrors = {};
+        apiError.errors.forEach((err) => {
+          newErrors[err.field as keyof FormErrors] = err.message;
+        });
+        setErrors(newErrors);
+      } else {
+        // General error
+        setErrors({ general: apiError.message || "Registration failed. Please try again." });
+      }
     } finally {
       setIsLoading(false);
     }

@@ -2,12 +2,14 @@ export interface AuthUser {
   id: string;
   name: string;
   email: string;
+  role: string;
+  createdAt?: string;
+  lastLogin?: string;
   avatarUrl?: string;
 }
 
 export interface AuthTokens {
-  accessToken: string;
-  refreshToken?: string;
+  token: string;
 }
 
 export interface LoginPayload {
@@ -15,6 +17,19 @@ export interface LoginPayload {
   password: string;
 }
 
-export interface SignupPayload extends LoginPayload {
+export interface SignupPayload {
   name: string;
+  email: string;
+  password: string;
+  confirmPassword: string;
+}
+
+// API Error Types
+export interface ApiError {
+  success: boolean;
+  message?: string;
+  errors?: Array<{
+    field: string;
+    message: string;
+  }>;
 }
