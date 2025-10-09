@@ -4,6 +4,9 @@ const dotenv = require('dotenv');
 const mongoose = require('mongoose');
 const path = require('path');
 
+// Initialize services
+const redisService = require('./services/redis');
+
 // Load environment variables
 dotenv.config();
 

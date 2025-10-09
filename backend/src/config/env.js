@@ -25,4 +25,11 @@ module.exports = {
       index: process.env.PINECONE_INDEX,
     },
   },
+  
+  // Redis configuration
+  redis: {
+    url: process.env.REDIS_URL || 'redis://localhost:6379',
+    ttl: parseInt(process.env.REDIS_TTL) || 86400, // 24 hours in seconds
+    enableCaching: process.env.REDIS_ENABLE_CACHING === 'true',
+  },
 };

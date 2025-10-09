@@ -4,6 +4,7 @@ const { upload, uploadDir } = require('../config/storage');
 const path = require('path');
 const fs = require('fs');
 const pdfService = require('../services/pdf');
+const { clearCache } = require('../middleware/cache');
 
 // @desc    Upload a PDF document
 // @route   POST /api/pdf/upload
@@ -181,6 +182,10 @@ exports.deleteDocument = catchAsync(async (req, res) => {
 
   // Delete document from database
   await document.deleteOne();
+  
+  // Clear related cache
+  await clearCache(`api:/api/pdf/${req.params.id}*`);
+  await clearCache(`api:/api/pdf/list*`);
 
   res.status(200).json({
     success: true,
@@ -210,6 +215,10 @@ exports.updateDocument = catchAsync(async (req, res) => {
   if (title) {
     document.title = title;
     await document.save();
+    
+    // Clear related cache
+    await clearCache(`api:/api/pdf/${req.params.id}*`);
+    await clearCache(`api:/api/pdf/list*`);
   }
 
   res.status(200).json({
