@@ -1,5 +1,5 @@
 import { AuthLayout } from "@/components/auth/AuthLayout";
-import { SignupForm } from "@/components/auth/SignupForm";
+import { SignupFormWithAuth } from "@/components/auth/SignupFormWithAuth";
 
 export default function SignupPage() {
   return (
@@ -7,7 +7,7 @@ export default function SignupPage() {
       title="Create your Pulse account"
       subtitle="Join thousands of students learning smarter with AI"
     >
-      <SignupForm />
+      <SignupFormWithAuth />
     </AuthLayout>
   );
 }
