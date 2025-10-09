@@ -37,8 +37,28 @@ app.use('/api/quiz', quizRoutes);
 app.use('/api/chat', chatRoutes);
 
 // Health check route
-app.get('/health', (req, res) => {
-  res.status(200).json({ status: 'ok', message: 'Server is running' });
+app.get('/health', async (req, res) => {
+  try {
+    // Get Redis status including ping test
+    const redisPing = await redisService.ping().catch(() => false);
+    
+    res.status(200).json({ 
+      status: 'ok', 
+      message: 'Server is running',
+      environment: process.env.NODE_ENV || 'development',
+      timestamp: new Date().toISOString(),
+      redis: {
+        ...redisService.getStatus(),
+        ping: redisPing
+      }
+    });
+  } catch (error) {
+    res.status(500).json({
+      status: 'error',
+      message: 'Health check failed',
+      error: error.message
+    });
+  }
 });
 
 // Error handling middleware

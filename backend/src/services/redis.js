@@ -24,9 +24,34 @@ class RedisService {
         return;
       }
 
-      this.client = redis.createClient({
+      console.log('Attempting to connect to Redis at', config.redis.url);
+      
+      // Create Redis client with configuration
+      const clientOptions = {
         url: config.redis.url,
-      });
+        socket: {
+          reconnectStrategy: (retries) => {
+            const maxRetries = config.redis.options?.maxRetries || 5;
+            
+            // Only try to reconnect a limited number of times
+            if (retries >= maxRetries) {
+              console.log(`Redis connection failed after ${maxRetries} retries. Disabling Redis.`);
+              this.enableCaching = false;
+              return false; // Stop trying to reconnect
+            }
+            
+            // Exponential backoff with jitter: 1s, 2s, 4s, 8s, 16s...
+            const delay = Math.min(Math.pow(2, retries) * 1000, 30000);
+            const jitter = Math.floor(Math.random() * 200); // Add 0-200ms jitter
+            console.log(`Redis reconnect attempt ${retries+1}/${maxRetries} in ${delay+jitter}ms`);
+            return delay + jitter;
+          },
+          connectTimeout: config.redis.options?.connectTimeout || 5000
+        }
+      };
+
+      // Create the client with options
+      this.client = redis.createClient(clientOptions);
 
       // Set up event handlers
       this.client.on('connect', () => {
@@ -40,9 +65,18 @@ class RedisService {
       });
 
       this.client.on('error', (err) => {
-        console.error('Redis error:', err);
+        // Just log the first error, then disable verbose logging
+        if (this.enableCaching) {
+          console.error('Redis error:', err.message);
+          
+          // Only disable caching on critical errors
+          if (err.code === 'ECONNREFUSED' || err.code === 'ETIMEDOUT' || 
+              err.code === 'ENOTFOUND' || err.code === 'ECONNRESET') {
+            console.error('Connection error, caching will be disabled');
+            this.enableCaching = false;
+          }
+        }
         this.connected = false;
-        this.ready = false;
       });
 
       this.client.on('end', () => {
@@ -145,6 +179,35 @@ class RedisService {
    */
   isReady() {
     return this.ready && this.connected && this.enableCaching;
+  }
+  
+  /**
+   * Get Redis status for health checks
+   * @returns {Object} - Status object with details about Redis connection
+   */
+  getStatus() {
+    return {
+      enabled: this.enableCaching,
+      connected: this.connected,
+      ready: this.ready,
+      url: config.redis.url?.replace(/:[^:]*@/, ':*****@') || 'Not configured', // Hide password in URL
+      healthy: this.isReady()
+    };
+  }
+  
+  /**
+   * Run a ping command to test Redis connection
+   * @returns {Promise<boolean>} - True if ping successful
+   */
+  async ping() {
+    try {
+      if (!this.client || !this.connected) return false;
+      const result = await this.client.ping();
+      return result === 'PONG';
+    } catch (error) {
+      console.error('Redis ping error:', error);
+      return false;
+    }
   }
 }
 

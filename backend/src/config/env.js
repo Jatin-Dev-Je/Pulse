@@ -28,8 +28,24 @@ module.exports = {
   
   // Redis configuration
   redis: {
+    // Use environment variable or default to localhost if not provided
     url: process.env.REDIS_URL || 'redis://localhost:6379',
-    ttl: parseInt(process.env.REDIS_TTL) || 86400, // 24 hours in seconds
-    enableCaching: process.env.REDIS_ENABLE_CACHING === 'true',
+    
+    // Cache TTL (Time To Live): Default 24 hours (86400 seconds)
+    ttl: parseInt(process.env.REDIS_TTL) || 86400,
+    
+    // Enable caching by default in production, can be disabled with REDIS_ENABLE_CACHING=false
+    enableCaching: process.env.NODE_ENV === 'production' 
+      ? process.env.REDIS_ENABLE_CACHING !== 'false'
+      : process.env.REDIS_ENABLE_CACHING === 'true',
+    
+    // Connection options
+    options: {
+      // Maximum number of retry attempts
+      maxRetries: parseInt(process.env.REDIS_MAX_RETRIES) || 5,
+      
+      // Connection timeout in milliseconds
+      connectTimeout: parseInt(process.env.REDIS_CONNECT_TIMEOUT) || 5000,
+    }
   },
 };
