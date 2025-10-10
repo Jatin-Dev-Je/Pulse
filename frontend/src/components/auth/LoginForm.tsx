@@ -8,7 +8,7 @@ import { Input } from "@/components/ui/input";
 import { FormField } from "@/components/ui/form-field";
 import { PulseLogo } from "@/components/common/PulseLogo";
 import { useAuth } from "@/hooks/useAuth";
-import GoogleLogin from "@/components/auth/GoogleLogin";
+import { GoogleLoginWrapper } from "@/components/auth/GoogleLoginWrapper";
 
 interface LoginFormData {
   email: string;
@@ -195,7 +195,10 @@ export function LoginForm() {
           </div>
         </div>
         
-        <GoogleLogin className="mb-4" />
+        {/* Google login will only be shown if it's configured on the backend */}
+        <React.Suspense fallback={<div className="h-10"></div>}>
+          <GoogleLoginWrapper />
+        </React.Suspense>
       </form>
 
       {/* Sign up link */}

@@ -50,11 +50,14 @@ module.exports = {
   },
   
   // Google OAuth configuration
-  google: {
+  google: process.env.GOOGLE_CLIENT_ID && process.env.GOOGLE_CLIENT_SECRET ? {
     clientID: process.env.GOOGLE_CLIENT_ID,
     clientSecret: process.env.GOOGLE_CLIENT_SECRET,
     callbackURL: process.env.GOOGLE_CALLBACK_URL || '/api/auth/google/callback',
     // The frontend URL where users will be redirected after successful authentication
-    frontendCallbackURL: process.env.FRONTEND_URL + '/auth/oauth-callback' || 'http://localhost:3000/auth/oauth-callback',
+    frontendCallbackURL: (process.env.FRONTEND_URL || 'http://localhost:3000') + '/auth/oauth-callback',
+    enabled: true
+  } : {
+    enabled: false
   },
 };

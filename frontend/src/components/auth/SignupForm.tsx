@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { FormField } from "@/components/ui/form-field";
 import { useAuth } from "@/hooks/useAuth";
-import GoogleLogin from "@/components/auth/GoogleLogin";
+import { GoogleLoginWrapper } from "@/components/auth/GoogleLoginWrapper";
 
 interface SignupFormData {
   name: string;
@@ -209,7 +209,9 @@ export function SignupForm() {
         </div>
       </div>
 
-      <GoogleLogin buttonText="Sign up with Google" />
+      <React.Suspense fallback={<div className="h-10"></div>}>
+        <GoogleLoginWrapper />
+      </React.Suspense>
 
       <p className="text-center text-sm text-gray-400">
         Already have an account?{" "}

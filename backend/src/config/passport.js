@@ -18,16 +18,18 @@ passport.deserializeUser(async (id, done) => {
   }
 });
 
-// Configure Google strategy
-passport.use(
-  new GoogleStrategy(
-    {
-      clientID: google.clientID,
-      clientSecret: google.clientSecret,
-      callbackURL: google.callbackURL,
-      proxy: true,
-      passReqToCallback: true,
-    },
+// Configure Google strategy if credentials are available
+if (google && google.clientID && google.clientSecret) {
+  console.log('Google OAuth credentials found, configuring strategy...');
+  passport.use(
+    new GoogleStrategy(
+      {
+        clientID: google.clientID,
+        clientSecret: google.clientSecret,
+        callbackURL: google.callbackURL,
+        proxy: true,
+        passReqToCallback: true,
+      },
     async (req, accessToken, refreshToken, profile, done) => {
       try {
         // Check if user exists in database by Google ID
@@ -69,6 +71,9 @@ passport.use(
       }
     }
   )
-);
+  );
+} else {
+  console.log('Google OAuth credentials not found or incomplete. Google authentication will not be available.');
+}
 
 module.exports = passport;

@@ -156,42 +156,89 @@ router.get('/profile', protect, authController.getProfile);
  *     responses:
  *       302:
  *         description: Redirect to Google authentication page
+ *       400:
+ *         description: Google OAuth is not configured
  */
-router.get(
-  '/google',
-  passport.authenticate('google', { 
-    scope: ['profile', 'email'],
-    session: false 
-  })
-);
+// Only add Google routes if Google OAuth is configured
+const { google } = require('../config/env');
+if (google && google.enabled) {
+  router.get(
+    '/google',
+    passport.authenticate('google', { 
+      scope: ['profile', 'email'],
+      session: false 
+    })
+  );
+
+  /**
+   * @swagger
+   * /auth/google/callback:
+   *   get:
+   *     summary: Google OAuth callback
+   *     tags: [Authentication]
+   *     description: Callback endpoint for Google OAuth
+   *     responses:
+   *       302:
+   *         description: Redirects to frontend with token or error
+   */
+  router.get(
+    '/google/callback',
+    passport.authenticate('google', { 
+      failureRedirect: '/login',
+      session: false 
+    }),
+    googleAuthController.googleCallback
+  );
+
+  /**
+   * @swagger
+   * /auth/google/token:
+   *   post:
+   *     summary: Verify Google ID token (mobile/SPA flow)
+   *     tags: [Authentication]
+   *     description: Verifies a Google ID token and returns JWT if valid
+   */
+  router.post('/google/token', googleAuthController.googleTokenVerify);
+} else {
+  // Add fallback routes that return 400 when Google OAuth is not configured
+  router.get('/google', (req, res) => {
+    res.status(400).json({
+      success: false,
+      message: 'Google OAuth is not configured. Please add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to your environment variables.'
+    });
+  });
+  
+  router.get('/google/callback', (req, res) => {
+    res.status(400).json({
+      success: false,
+      message: 'Google OAuth is not configured. Please add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to your environment variables.'
+    });
+  });
+  
+  router.post('/google/token', (req, res) => {
+    res.status(400).json({
+      success: false,
+      message: 'Google OAuth is not configured. Please add GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET to your environment variables.'
+    });
+  });
+}
 
 /**
  * @swagger
- * /auth/google/callback:
+ * /auth/google/status:
  *   get:
- *     summary: Google OAuth callback
+ *     summary: Check if Google OAuth is enabled
  *     tags: [Authentication]
- *     description: Callback endpoint for Google OAuth
+ *     description: Returns whether Google OAuth is properly configured
  *     responses:
- *       302:
- *         description: Redirects to frontend with token or error
+ *       200:
+ *         description: Status of Google OAuth configuration
  */
-router.get(
-  '/google/callback',
-  passport.authenticate('google', { 
-    failureRedirect: '/login',
-    session: false 
-  }),
-  googleAuthController.googleCallback
-);
-
-/**
- * @swagger
- * /auth/google/token:
- *   post:
- *     summary: Verify Google ID token (mobile/SPA flow)
- *     tags: [Authentication]
- *     description: Verifies a Google ID token and returns JWT if valid
+router.get('/google/status', (req, res) => {
+  res.json({
+    enabled: !!(google && google.enabled),
+  });
+});
  *     requestBody:
  *       required: true
  *       content:
