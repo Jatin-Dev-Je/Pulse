@@ -239,10 +239,6 @@ router.get('/google/status', (req, res) => {
     enabled: !!(google && google.enabled),
   });
 });
- *     requestBody:
- *       required: true
- *       content:
- *         application/json:
  *           schema:
  *             type: object
  *             required:
