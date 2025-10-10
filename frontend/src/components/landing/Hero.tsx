@@ -1,8 +1,11 @@
-import Image from "next/image";
+"use client";
 
+import Image from "next/image";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 
 export function HeroSection() {
+	const router = useRouter();
 	return (
 		<section className="relative flex h-screen w-full flex-col overflow-hidden bg-gradient-to-b from-[#4A3B77] to-[#2D1B55] text-white">
 			{/* Animated Background Elements */}
@@ -20,10 +23,10 @@ export function HeroSection() {
 					<span className="text-yellow-400 animate-pulse">⚡</span> Pulse
 				</div>
 				<div className="flex gap-2 md:gap-4">
-					<Button className="rounded-lg border border-white/30 bg-transparent px-3 py-2 text-sm md:px-4 md:py-2 md:text-base text-white transition-all duration-300 hover:bg-white/10 hover:scale-105">
-						Continue as Guest
-					</Button>
-					<Button className="rounded-lg bg-blue-500 px-3 py-2 text-sm md:px-4 md:py-2 md:text-base transition-all duration-300 hover:bg-blue-600 hover:scale-105">
+					<Button 
+						className="rounded-lg bg-blue-500 px-3 py-2 text-sm md:px-4 md:py-2 md:text-base transition-all duration-300 hover:bg-blue-600 hover:scale-105"
+						onClick={() => router.push('/signup')}
+					>
 						Get Started
 					</Button>
 				</div>
@@ -41,11 +44,12 @@ export function HeroSection() {
 						Unlock your full potential and master any subject with ease.
 					</p>
 					<div className="flex flex-col sm:flex-row justify-center gap-2 animate-fade-in-up delay-600">
-						<Button className="rounded-lg bg-blue-500 px-3 py-2 md:px-4 md:py-2 text-xs md:text-sm font-medium transition-all duration-300 hover:bg-blue-600 hover:scale-105 hover:shadow-lg shadow-blue-500/25">
-							Get Started for Free
-						</Button>
-						<Button className="rounded-lg border border-white/30 bg-transparent px-3 py-2 md:px-4 md:py-2 text-xs md:text-sm font-medium text-white transition-all duration-300 hover:bg-white/10 hover:scale-105">
-							Continue as Guest
+						<Button 
+							className="rounded-full bg-gradient-to-r from-blue-600 to-indigo-600 px-6 py-2.5 md:px-8 md:py-3 text-xs md:text-sm font-medium transition-all duration-300 hover:scale-105 hover:shadow-lg shadow-indigo-500/25 group"
+							onClick={() => router.push('/signup')}
+						>
+							<span className="relative z-10">Get Started for Free</span>
+							<span className="absolute inset-0 rounded-full bg-white/10 blur-sm transform scale-110 opacity-0 group-hover:opacity-100 transition-all duration-300"></span>
 						</Button>
 					</div>
 				</div>

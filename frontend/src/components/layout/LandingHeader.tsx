@@ -2,8 +2,11 @@
 
 import { Button } from "@/components/ui/button";
 import { Logo } from "@/components/common/Logo";
+import { useRouter } from "next/navigation";
 
 export function LandingHeader() {
+  const router = useRouter();
+  
   return (
     <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 pt-8 md:px-10">
       <Logo />
@@ -11,10 +14,16 @@ export function LandingHeader() {
         <Button
           variant="secondary"
           className="hidden text-sm font-medium tracking-tight text-white/90 transition hover:text-white sm:inline-flex"
+          onClick={() => router.push('/login')}
         >
-          Continue as Guest
+          Login
         </Button>
-        <Button className="text-sm font-semibold">Get Started</Button>
+        <Button 
+          className="text-sm font-semibold"
+          onClick={() => router.push('/signup')}
+        >
+          Get Started
+        </Button>
       </nav>
     </header>
   );
