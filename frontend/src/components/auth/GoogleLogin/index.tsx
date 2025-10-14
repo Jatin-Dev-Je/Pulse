@@ -6,15 +6,24 @@ import authService from '@/lib/api/auth';
 interface GoogleLoginProps {
   className?: string;
   buttonText?: string;
+  redirectTo?: string;
 }
 
 export default function GoogleLogin({ 
   className = '', 
-  buttonText = 'Continue with Google'
+  buttonText = 'Continue with Google',
+  redirectTo = '/dashboard'
 }: GoogleLoginProps) {
   const handleGoogleLogin = () => {
+    // Add the redirectTo parameter to the OAuth URL
+    const baseUrl = authService.getGoogleAuthUrl();
+    const url = new URL(baseUrl, window.location.origin);
+    url.searchParams.set('redirectTo', redirectTo);
+    
+    console.log('Redirecting to Google OAuth with redirectTo:', redirectTo);
+    
     // Redirect to the Google OAuth endpoint
-    window.location.href = authService.getGoogleAuthUrl();
+    window.location.href = url.toString();
   };
 
   return (

@@ -6,6 +6,8 @@ import authService from '@/lib/api/auth';
 
 export function GoogleLoginWrapper() {
   const [isGoogleEnabled, setIsGoogleEnabled] = useState<boolean | null>(null);
+  const searchParams = new URLSearchParams(window.location.search);
+  const redirectTo = searchParams.get('from') || '/dashboard';
   
   useEffect(() => {
     async function checkGoogleAuth() {
@@ -32,5 +34,5 @@ export function GoogleLoginWrapper() {
     return null; // Don't show anything if Google auth is disabled
   }
   
-  return <GoogleLogin className="mb-4" />;
+  return <GoogleLogin className="mb-4" redirectTo={redirectTo} />;
 }

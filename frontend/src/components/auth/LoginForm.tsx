@@ -80,6 +80,8 @@ export function LoginForm() {
       // Get the redirect destination from URL params
       const redirectTo = searchParams.get('from') || '/dashboard';
       
+      console.log('Logging in, will redirect to:', redirectTo);
+      
       // Call login API with redirect
       await login(
         {

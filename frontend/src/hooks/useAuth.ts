@@ -18,17 +18,21 @@ export function useAuth() {
     setIsSubmitting(true);
     
     try {
+      console.log('Login attempt started, will redirect to:', redirectPath || '/dashboard');
       let response;
       
       // Check if credentials is a string (token from OAuth) or a LoginPayload object
       if (typeof credentials === 'string') {
         // It's a token from OAuth
+        console.log('Processing OAuth login token');
+        
         // First, retrieve the user profile using this token
         // We'll set the token first
         localStorage.setItem('pulse.token', credentials);
         
         // Then get the user profile
         const userProfile = await authService.getProfile();
+        console.log('Retrieved user profile:', userProfile ? 'success' : 'failed');
         
         // Create a response similar to the login response
         response = {
@@ -38,21 +42,31 @@ export function useAuth() {
         };
       } else {
         // Regular email/password login
+        console.log('Processing regular email/password login');
         response = await authService.login(credentials);
       }
       
+      // Set auth context with user and token
       setAuth(response.user, { token: response.token });
+      console.log('Authentication state updated');
       
       // Set authentication cookie for middleware
       document.cookie = `pulse.tokens=true; path=/; max-age=${60 * 60 * 24 * 7}`; // 7 days
+      console.log('Auth cookie set');
       
-      if (redirectPath) {
-        window.location.href = redirectPath;
-      }
+      // Default to dashboard if no redirectPath is provided
+      const destination = redirectPath || '/dashboard';
+      console.log('Redirecting to:', destination);
+      
+      // Use a small timeout to ensure all state is updated before navigation
+      setTimeout(() => {
+        window.location.href = destination;
+      }, 100);
       
       return response;
     } catch (err: unknown) {
       const error = err as { message?: string };
+      console.error('Login error:', error);
       setError(error.message || 'Failed to login');
       throw err;
     } finally {

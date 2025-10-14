@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "../styles/animations.css";
+@import "../styles/anti-flicker.css";
 
 :root {
   --background: #0F111A;
@@ -15,6 +16,21 @@ html, body {
   height: 100%;
   margin: 0;
   overflow-x: hidden; /* Allow vertical scrolling but prevent horizontal */
+}
+
+/* Add anti-flicker style */
+.js-focus-visible :focus:not(.focus-visible) {
+  outline: none;
+}
+
+/* Prevent animation flicker */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-delay: -1ms !important;
+    animation-duration: 1ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+  }
 }
 
 .font-display {

@@ -14,14 +14,32 @@ const generateToken = (id) => {
 // @route   POST /api/auth/register
 // @access  Public
 exports.register = catchAsync(async (req, res) => {
-  const { name, email, password } = req.body;
+  const { name, email, password, confirmPassword } = req.body;
+
+  // Check if passwords match (additional validation)
+  if (confirmPassword && password !== confirmPassword) {
+    return res.status(400).json({
+      success: false,
+      errors: [
+        {
+          field: 'confirmPassword',
+          message: 'Passwords do not match',
+        },
+      ],
+    });
+  }
 
   // Check if user already exists
   const userExists = await User.findOne({ email });
   if (userExists) {
     return res.status(400).json({
       success: false,
-      message: 'User with this email already exists',
+      errors: [
+        {
+          field: 'email',
+          message: 'This email is already registered',
+        },
+      ],
     });
   }
 
@@ -43,6 +61,7 @@ exports.register = catchAsync(async (req, res) => {
       name: user.name,
       email: user.email,
       role: user.role,
+      createdAt: user.createdAt,
     },
   });
 });
@@ -58,7 +77,7 @@ exports.login = catchAsync(async (req, res) => {
   if (!user) {
     return res.status(401).json({
       success: false,
-      message: 'Invalid credentials',
+      message: 'Invalid email or password. Please try again.',
     });
   }
 
@@ -67,13 +86,13 @@ exports.login = catchAsync(async (req, res) => {
   if (!isMatch) {
     return res.status(401).json({
       success: false,
-      message: 'Invalid credentials',
+      message: 'Invalid email or password. Please try again.',
     });
   }
 
   // Update last login time
   user.lastLogin = new Date();
-  await user.save();
+  await user.save({ validateBeforeSave: false });
 
   // Generate token
   const token = generateToken(user._id);
@@ -86,6 +105,8 @@ exports.login = catchAsync(async (req, res) => {
       name: user.name,
       email: user.email,
       role: user.role,
+      lastLogin: user.lastLogin,
+      createdAt: user.createdAt,
     },
   });
 });

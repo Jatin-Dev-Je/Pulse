@@ -14,13 +14,13 @@ export function LandingHeader() {
         <Button
           variant="secondary"
           className="hidden text-sm font-medium tracking-tight text-white/90 transition hover:text-white sm:inline-flex"
-          onClick={() => router.push('/login')}
+          onClick={() => router.push('/signup')}
         >
-          Login
+          Sign Up
         </Button>
         <Button 
           className="text-sm font-semibold"
-          onClick={() => router.push('/signup')}
+          onClick={() => router.push('/login')}
         >
           Get Started
         </Button>

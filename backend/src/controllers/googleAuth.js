@@ -16,8 +16,16 @@ exports.googleCallback = catchAsync(async (req, res) => {
     expiresIn: jwtExpiry,
   });
 
-  // Redirect to the frontend with token
-  res.redirect(`${google.frontendCallbackURL}?token=${token}`);
+  // Get the redirectTo path from session if it exists
+  const redirectTo = req.session?.redirectTo || '/dashboard';
+  
+  // Clear the session to prevent redirect leaks
+  if (req.session) {
+    delete req.session.redirectTo;
+  }
+
+  // Redirect to the frontend with token and redirectTo parameter
+  res.redirect(`${google.frontendCallbackURL}?token=${token}&redirectTo=${encodeURIComponent(redirectTo)}`);
 });
 
 // Verify Google token from frontend (for mobile/SPA flows)

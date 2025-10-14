@@ -164,6 +164,14 @@ const { google } = require('../config/env');
 if (google && google.enabled) {
   router.get(
     '/google',
+    (req, res, next) => {
+      // Store the redirectTo parameter in the session if provided
+      if (req.query.redirectTo) {
+        req.session = req.session || {};
+        req.session.redirectTo = req.query.redirectTo;
+      }
+      next();
+    },
     passport.authenticate('google', { 
       scope: ['profile', 'email'],
       session: false 
@@ -239,21 +247,6 @@ router.get('/google/status', (req, res) => {
     enabled: !!(google && google.enabled),
   });
 });
- *           schema:
- *             type: object
- *             required:
- *               - token
- *             properties:
- *               token:
- *                 type: string
- *                 description: Google ID token
- *     responses:
- *       200:
- *         description: Authentication successful
- *       400:
- *         description: Invalid token
- */
-router.post('/google/token', googleAuthController.googleTokenVerify);
 
 /**
  * @swagger

@@ -9,6 +9,7 @@ import { UploadCard } from "@/components/library/UploadCard";
 import { Course, sampleCourses } from "@/data/mockCourses";
 import { mockPdfs } from "@/data/mockPdfs";
 import { PDFDocument } from "@/types/pdf";
+import { UploadPdfModal } from "@/components/modals/UploadPdfModal";
 
 export default function LibraryPage() {
   const router = useRouter();
@@ -19,6 +20,7 @@ export default function LibraryPage() {
   const [searchQuery, setSearchQuery] = React.useState("");
   const [selectedSubject, setSelectedSubject] = React.useState("All Subjects");
   const [selectedClass, setSelectedClass] = React.useState("All Classes");
+  const [isUploadModalOpen, setIsUploadModalOpen] = React.useState(false);
 
   // Filter courses and PDFs based on search query and filters
   React.useEffect(() => {
@@ -146,8 +148,27 @@ export default function LibraryPage() {
           ))}
           
           {/* Upload Card */}
-          <UploadCard onUpload={handleUpload} />
+          <div
+            onClick={() => setIsUploadModalOpen(true)} 
+            className="group cursor-pointer border-2 border-dashed border-gray-600 rounded-xl flex flex-col items-center justify-center hover:border-blue-400 hover:bg-blue-400/5 hover:scale-[1.02] transition-all duration-300"
+            style={{ aspectRatio: '3/4' }}
+          >
+            <div className="text-center">
+              {/* Plus Icon */}
+              <svg className="w-12 h-12 mb-2 text-gray-400 group-hover:text-blue-400 group-hover:scale-110 transition-all duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
+              </svg>
+              <p className="text-gray-400 group-hover:text-blue-400 text-sm transition-colors duration-300">Upload new PDF</p>
+            </div>
+          </div>
         </div>
+        
+        {/* Upload PDF Modal */}
+        <UploadPdfModal 
+          isOpen={isUploadModalOpen}
+          onClose={() => setIsUploadModalOpen(false)}
+          onUpload={handleUpload}
+        />
 
         {/* Empty State */}
         {filteredCourses.length === 0 && filteredPdfs.length === 0 && searchQuery && (

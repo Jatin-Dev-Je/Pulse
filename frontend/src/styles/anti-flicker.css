@@ -1,0 +1,31 @@
+/* Anti-flickering optimization techniques */
+
+/* Prevent flickering during page transitions */
+.antiflicker {
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  perspective: 1000;
+  will-change: opacity, transform;
+}
+
+/* Controlled appearance for content that might cause layout shifts */
+.controlled-appear {
+  opacity: 0;
+  animation: controlled-appear-animation 0.4s ease-out forwards;
+}
+
+@keyframes controlled-appear-animation {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+/* Prevent animation flickering with hardware acceleration */
+.hardware-accelerated {
+  transform: translateZ(0);
+  will-change: transform;
+}

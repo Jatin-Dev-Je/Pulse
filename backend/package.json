@@ -26,8 +26,12 @@
     "mongoose": "^8.19.1",
     "multer": "^2.0.2",
     "openai": "^6.2.0",
+    "passport": "^0.7.0",
+    "passport-google-oauth20": "^2.0.0",
     "pdf-lib": "^1.17.1",
-    "redis": "^4.6.12",
+    "redis": "^4.7.1",
+    "swagger-jsdoc": "^6.2.8",
+    "swagger-ui-express": "^5.0.1",
     "tesseract.js": "^5.1.1"
   },
   "devDependencies": {
